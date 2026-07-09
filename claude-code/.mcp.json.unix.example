@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ksef": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mjendza/ksef-mcp@latest"
+      ],
+      "env": {
+        "KSEF_NIP": "1234567890",
+        "KSEF_TOKEN": "your-authorization-token-from-ksef-portal",
+        "KSEF_ENV": "test"
+      }
+    }
+  }
+}

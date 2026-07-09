@@ -10,7 +10,9 @@ MCP server for read-only access to Polish KSeF (Krajowy System e-Faktur / Nation
 
 ## Configuration
 
-Add to your MCP client configuration (e.g. `claude_desktop_config.json`):
+Add to your MCP client configuration (e.g. `claude_desktop_config.json`).
+
+### macOS / Linux
 
 ```json
 {
@@ -18,6 +20,40 @@ Add to your MCP client configuration (e.g. `claude_desktop_config.json`):
     "ksef": {
       "command": "npx",
       "args": [
+        "-y",
+        "@mjendza/ksef-mcp@latest"
+      ],
+      "env": {
+        "KSEF_NIP": "1234567890",
+        "KSEF_TOKEN": "your-authorization-token-from-ksef-portal",
+        "KSEF_ENV": "test"
+      }
+    }
+  }
+}
+```
+
+### Windows
+
+On Windows you must wrap `npx` with `cmd /c`. Spawning `npx` directly produces this error:
+
+```
+Server stderr: '{"method":"initialize"' is not recognized as an internal or external command
+Connection timeout triggered after 30000ms
+```
+
+That happens because Node's `child_process.spawn` can't launch `.cmd` shims without a shell, and the resulting `cmd.exe → npx.cmd → node` chain leaves stdin attached to `cmd.exe`, which then treats the JSON-RPC messages as commands.
+
+Use this on Windows:
+
+```json
+{
+  "mcpServers": {
+    "ksef": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
         "-y",
         "@mjendza/ksef-mcp@latest"
       ],
@@ -49,6 +85,8 @@ Add to your MCP client configuration (e.g. `claude_desktop_config.json`):
 | `prod` | Production — legal effect, real invoices |
 
 ## Configuration Examples
+
+> On Windows, replace `"command": "npx"` and `"args": ["-y", "@mjendza/ksef-mcp@latest"]` with `"command": "cmd"` and `"args": ["/c", "npx", "-y", "@mjendza/ksef-mcp@latest"]`. See the Windows section above for why.
 
 ### Test Environment
 
